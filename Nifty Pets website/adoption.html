@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adopt a Pet | Nifty Pets</title>
+    <meta name="description" content="Meet the dogs, cats and rabbits waiting for a loving home at Nifty Pets, and send an adoption application in minutes.">
+    <meta name="theme-color" content="#2B2D42">
+    <link rel="icon" href="1.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&family=Gochi+Hand&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body data-page="adoption">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- Header -->
+<header class="site-header" id="site-header">
+    <div class="container nav-wrap">
+        <a class="brand" href="index.html">
+            <img src="1.jpg" alt="" width="44" height="44">
+            <span>Nifty Pets</span>
+        </a>
+        <nav class="main-nav" id="main-nav" aria-label="Main">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="adoption.html" aria-current="page">Adopt</a></li>
+                <li><a href="sales.html">Shop</a></li>
+                <li><a href="about.html">About us</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <button class="cart-btn" type="button" data-open-cart aria-label="Cart, 0 items">
+                <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                <span class="cart-label">Cart</span>
+                <span class="cart-count" data-cart-count>0</span>
+            </button>
+            <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+                <span class="burger" aria-hidden="true"></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+    <!-- Page head -->
+    <section class="page-head">
+        <div class="container page-head-grid">
+            <div>
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="index.html">Home</a></li>
+                        <li aria-current="page">Adopt</li>
+                    </ol>
+                </nav>
+                <h1>Adopt a pet</h1>
+                <p>Give a loving home to a pet in need. Every pet here is vaccinated and ready to meet you.</p>
+            </div>
+            <div class="head-faces" aria-hidden="true">
+                <img src="9.jpg" alt="">
+                <img src="11.jpg" alt="">
+                <img src="12.jpg" alt="">
+            </div>
+        </div>
+    </section>
+
+    <!-- Pets -->
+    <section class="listing" aria-label="Pets for adoption">
+        <div class="container">
+            <form class="toolbar" id="filters" role="search" aria-label="Filter pets">
+                <div class="toolbar-row">
+                    <div class="search">
+                        <label class="sr-only" for="search-input">Search by name or breed</label>
+                        <input type="search" id="search-input" placeholder="Search by name or breed" autocomplete="off">
+                        <button class="search-btn" type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+                    </div>
+                    <div class="chips" role="group" aria-label="Animal type">
+                        <button class="chip" type="button" data-type="all" aria-pressed="true">All pets</button>
+                        <button class="chip" type="button" data-type="dog" aria-pressed="false"><i class="fa-solid fa-dog" aria-hidden="true"></i> Dogs</button>
+                        <button class="chip" type="button" data-type="cat" aria-pressed="false"><i class="fa-solid fa-cat" aria-hidden="true"></i> Cats</button>
+                        <button class="chip" type="button" data-type="rabbit" aria-pressed="false"><i class="fa-solid fa-carrot" aria-hidden="true"></i> Rabbits</button>
+                    </div>
+                </div>
+                <div class="toolbar-row">
+                    <div class="select">
+                        <label class="sr-only" for="age-filter">Age</label>
+                        <select id="age-filter">
+                            <option value="all">All ages</option>
+                            <option value="puppy">Under 1 year</option>
+                            <option value="young">1 to 3 years</option>
+                            <option value="adult">4 to 7 years</option>
+                            <option value="senior">8 years and over</option>
+                        </select>
+                    </div>
+                    <button class="chip chip--fav" id="saved-toggle" type="button" aria-pressed="false">
+                        <i class="fa-regular fa-heart" aria-hidden="true"></i> Saved <span class="chip-count" data-fav-count>0</span>
+                    </button>
+                    <button class="link-btn" id="clear-filters" type="button">Clear filters</button>
+                    <p class="results-count" id="results-count" aria-live="polite"></p>
+                </div>
+            </form>
+
+            <div class="pet-grid" id="pet-grid" aria-busy="true">
+                <div class="skeleton-card" aria-hidden="true"><div class="sk sk-media"></div><div class="sk sk-line lg"></div><div class="sk sk-line short"></div><div class="sk sk-line"></div><div class="sk sk-line"></div><div class="sk sk-btn"></div></div>
+                <div class="skeleton-card" aria-hidden="true"><div class="sk sk-media"></div><div class="sk sk-line lg"></div><div class="sk sk-line short"></div><div class="sk sk-line"></div><div class="sk sk-line"></div><div class="sk sk-btn"></div></div>
+                <div class="skeleton-card" aria-hidden="true"><div class="sk sk-media"></div><div class="sk sk-line lg"></div><div class="sk sk-line short"></div><div class="sk sk-line"></div><div class="sk sk-line"></div><div class="sk sk-btn"></div></div>
+                <div class="skeleton-card" aria-hidden="true"><div class="sk sk-media"></div><div class="sk sk-line lg"></div><div class="sk sk-line short"></div><div class="sk sk-line"></div><div class="sk sk-line"></div><div class="sk sk-btn"></div></div>
+            </div>
+            <noscript><p>Turn on JavaScript to see the pets waiting for a home.</p></noscript>
+        </div>
+    </section>
+
+    <!-- Adoption process -->
+    <section class="section section--mist" aria-labelledby="process-title">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <h2 id="process-title">How adoption works</h2>
+                    <p>Four steps from first hello to forever home.</p>
+                </div>
+            </div>
+            <ol class="steps">
+                <li class="step">
+                    <h3>Browse pets</h3>
+                    <p>Browse our available pets and find one that matches your lifestyle.</p>
+                </li>
+                <li class="step">
+                    <h3>Send an application</h3>
+                    <p>Fill out our adoption application with your details and preferences.</p>
+                </li>
+                <li class="step">
+                    <h3>Meet and greet</h3>
+                    <p>Visit us to meet your potential new family member.</p>
+                </li>
+                <li class="step">
+                    <h3>Take them home</h3>
+                    <p>Complete the adoption and welcome your new pet home.</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-cta">
+            <h2>Not sure who to choose?</h2>
+            <div class="footer-cta-actions">
+                <a class="btn btn-primary" href="index.html">Meet pets one by one</a>
+                <a class="btn btn-ghost-light" href="sales.html">Shop pets</a>
+            </div>
+        </div>
+        <div class="footer-grid">
+            <div>
+                <a class="brand" href="index.html"><img src="1.jpg" alt="" width="44" height="44"><span>Nifty Pets</span></a>
+                <p class="footer-about">Connecting loving homes with pets in need since 2025.</p>
+                <ul class="socials">
+                    <li><a href="https://www.facebook.com/AJ%20Arjun" target="_blank" rel="noopener" aria-label="Nifty Pets on Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+                    <li><a href="https://www.instagram.com/arjunam_38" target="_blank" rel="noopener" aria-label="Nifty Pets on Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+                    <li><a href="https://x.com/AJArjun26559680" target="_blank" rel="noopener" aria-label="Nifty Pets on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+                    <li><a href="https://www.youtube.com/@arjunaj-e7l" target="_blank" rel="noopener" aria-label="Nifty Pets on YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
+                </ul>
+            </div>
+            <nav aria-label="Footer">
+                <h3>Explore</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="adoption.html">Adoption</a></li>
+                    <li><a href="sales.html">Pet store</a></li>
+                    <li><a href="about.html">Our story</a></li>
+                </ul>
+            </nav>
+            <div>
+                <h3>Visit us</h3>
+                <ul class="contact-list">
+                    <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><a href="https://www.google.com/maps?q=123+Pet+Street,+Animal+City" target="_blank" rel="noopener">123 Pet Street, Animal City</a></li>
+                    <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+11234567890">(123)&nbsp;456&#8209;7890</a></li>
+                    <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:info@niftypets.com">info@niftypets.com</a></li>
+                    <li><i class="fa-solid fa-clock" aria-hidden="true"></i><span>Monday to Saturday, 9am to 6pm</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span data-year>2025</span> Nifty Pets. All rights reserved.</p>
+        </div>
+    </div>
+    <p class="footer-wordmark" aria-hidden="true">Nifty Pets</p>
+</footer>
+
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+
+<!-- Cart drawer -->
+<dialog class="drawer" id="cart-drawer" aria-labelledby="cart-title">
+    <div class="drawer-panel">
+        <div class="drawer-head">
+            <h2 id="cart-title">Your cart</h2>
+            <button class="icon-btn" type="button" data-close aria-label="Close cart"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div>
+        <div class="drawer-content" id="cart-content"></div>
+    </div>
+</dialog>
+
+<!-- Adoption form -->
+<dialog class="modal" id="adopt-modal" aria-labelledby="adopt-title">
+    <div class="modal-panel">
+        <div class="modal-head">
+            <img class="modal-thumb" id="adopt-thumb" src="1.jpg" alt="">
+            <div>
+                <h2 id="adopt-title">Adoption form</h2>
+                <p class="modal-sub" id="adopt-sub"></p>
+            </div>
+            <button class="icon-btn modal-close" type="button" data-close aria-label="Close adoption form"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div>
+        <form id="adopt-form" novalidate>
+            <input type="hidden" id="pet-id">
+            <div class="modal-body">
+                <fieldset class="form-section">
+                    <legend><i class="fa-solid fa-user" aria-hidden="true"></i> About you</legend>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="ad-name">Full name<span class="req" aria-hidden="true">*</span></label>
+                            <input class="input" id="ad-name" type="text" autocomplete="name" required aria-describedby="ad-name-err" autofocus>
+                            <p class="field-error" id="ad-name-err"></p>
+                        </div>
+                        <div class="field">
+                            <label for="ad-email">Email<span class="req" aria-hidden="true">*</span></label>
+                            <input class="input" id="ad-email" type="email" autocomplete="email" required aria-describedby="ad-email-err">
+                            <p class="field-error" id="ad-email-err"></p>
+                        </div>
+                        <div class="field">
+                            <label for="ad-phone">Phone<span class="req" aria-hidden="true">*</span></label>
+                            <input class="input" id="ad-phone" type="tel" autocomplete="tel" required aria-describedby="ad-phone-err">
+                            <p class="field-error" id="ad-phone-err"></p>
+                        </div>
+                        <div class="field">
+                            <label for="ad-age">Age <span class="optional">(optional)</span></label>
+                            <input class="input" id="ad-age" type="number" min="18" max="100" inputmode="numeric" aria-describedby="ad-age-hint ad-age-err">
+                            <p class="field-hint" id="ad-age-hint">You need to be 18 or over to adopt.</p>
+                            <p class="field-error" id="ad-age-err"></p>
+                        </div>
+                        <div class="field field--full">
+                            <label for="ad-address">Address<span class="req" aria-hidden="true">*</span></label>
+                            <textarea class="input" id="ad-address" rows="3" autocomplete="street-address" required aria-describedby="ad-address-err"></textarea>
+                            <p class="field-error" id="ad-address-err"></p>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset class="form-section">
+                    <legend><i class="fa-solid fa-house" aria-hidden="true"></i> Your home</legend>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="ad-home">Type of home</label>
+                            <select class="input" id="ad-home">
+                                <option value="">Choose one</option>
+                                <option>House with a garden</option>
+                                <option>House without a garden</option>
+                                <option>Flat or apartment</option>
+                            </select>
+                        </div>
+                        <fieldset class="field">
+                            <legend>Do you have other pets?</legend>
+                            <div class="radio-row">
+                                <span class="radio-pill"><input type="radio" name="other-pets" id="ad-pets-yes" value="yes"><label for="ad-pets-yes">Yes</label></span>
+                                <span class="radio-pill"><input type="radio" name="other-pets" id="ad-pets-no" value="no"><label for="ad-pets-no">No</label></span>
+                            </div>
+                        </fieldset>
+                        <div class="field field--full">
+                            <label for="ad-message">Tell us about yourself <span class="optional">(optional)</span></label>
+                            <textarea class="input" id="ad-message" rows="3"></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+                <div class="check">
+                    <input type="checkbox" id="ad-consent" required aria-describedby="ad-consent-err">
+                    <label for="ad-consent">I confirm these details are correct and I'm happy for Nifty Pets to contact me about this adoption.</label>
+                </div>
+                <p class="field-error" id="ad-consent-err"></p>
+            </div>
+            <div class="modal-foot">
+                <button class="btn btn-outline" type="button" data-close>Cancel</button>
+                <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send application</button>
+            </div>
+        </form>
+        <div class="success" id="adopt-success" hidden></div>
+    </div>
+</dialog>
+</body>
+</html>
